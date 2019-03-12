@@ -49,3 +49,20 @@ Now, let us describe the important tags in a detail
      from Student st
      group by st.year
 ----
+
+* _T7A, T7B_ - Rewriting tags. Rewriting rule pushes the DISTINCT into a subquery.
+
+----
+     select distinct s1.login
+     from Study s1
+     where s1.login in (select s2.login from Study s2 where s2.course_id = 1) and
+           s1.login in (select s2.login from Study s2 where s2.course_id = 2)
+----
+
+
+----
+     select s1.login
+     from (select distinct login from Study) s1
+     where s1.login in (select s2.login from Study s2 where s2.course_id = 1) and
+           s1.login in (select s2.login from Study s2 where s2.course_id = 2)
+----

@@ -4,7 +4,7 @@ Tags are used to label variants with specific features. In some cases, we use ta
 
 Now, let us describe the important tags in a detail
 
-* _T3A, T3B_ - rewriting tags. Rewriting rule removes some attributes behind the GROUP BY and use max aggregation function to keep them in the SELECT list. This rewriting is possible only when the removed attributes are functionally dependent on an attribute that is preserved in the GROUP BY list.
+* _T3A, T3B_ - Rewriting tags. Rewriting rule removes some attributes behind the GROUP BY and use max aggregation function to keep them in the SELECT list. This rewriting is possible only when the removed attributes are functionally dependent on an attribute that is preserved in the GROUP BY list.
 
 ----
     select id, name from student group id, name`
@@ -14,7 +14,7 @@ Now, let us describe the important tags in a detail
     select id, max(name) from student group by id
 ----
 
-* _T4A, T4B_ - rewriting tags. Rewriting transform a query using a dependent subquery into a query with CROSS APPLY.
+* _T4A, T4B_ - Rewriting tags. Rewriting transform a query using a dependent subquery into a query with CROSS APPLY.
 
 ----
      select st.name, st.login from Student st
@@ -33,4 +33,19 @@ Now, let us describe the important tags in a detail
      where t.c != 0
 ----
 
-* _T5A_ (No Pk) - This tag label a variant that does not require a primary key on the id attribute to be defined.
+* _T5A_ (No Pk) - This tag label a variant that does not require a primary key on the +id+ attribute to be defined in order to be equivalent to the [a] variant in the test.
+
+* _T5B_ (Pk) - This tag label a variant that requires a primary key on the +id+ attribute to be defined in order to be equivalent to the [a] variant in the test.
+
+* _T6A, T6B_ - Rewriting tags. Rewriting rule replace the DISTINCT construct using the GROUP BY and the other way around.
+
+----
+     select distinct st.year
+     from Student st
+----
+
+----
+     select st.year
+     from Student st
+     group by st.year
+----
